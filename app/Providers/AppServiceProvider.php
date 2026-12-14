@@ -22,14 +22,6 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot()
     {
-        /* View::composer('site.layout.header', function ($view) {
-            $headerNews = News::where('detach', 'destaque')
-                ->orderBy('created_at', 'desc')
-                ->take(5)
-                ->get();
-
-            $view->with('headerNews', $headerNews);
-        }); */
         Carbon::setLocale('pt_BR');
         view::composer('layouts._includes.admin.navbar', function ($view) {
             /* notifications */
@@ -44,27 +36,6 @@ class AppServiceProvider extends ServiceProvider
             }
 
             $view->with('notifications', $notifications);
-        });
-
-        view::composer('layouts._includes.admin.sidebar', function ($view) {
-            $authUser = Auth::user();
-            $condition = false;
-            if ($authUser->employee) {
-
-                $authEmployee = Employee::findOrFail($authUser->employee->id);
-
-                if ($authEmployee->position) {
-
-                    $positionName = strtolower($authEmployee->position->name);
-
-                    if (str_contains($positionName, 'director geral')) {
-                        // Tem permissão
-                        $condition = true;
-                        $view->with('condition', $condition);
-                    }
-                }
-            }
-            $view->with('condition', $condition);
         });
     }
 }

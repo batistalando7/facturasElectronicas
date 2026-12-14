@@ -9,7 +9,7 @@
     <meta name="author" content="WRAPCODERS" />
     <title>@yield('title')</title>
     <!--! BEGIN: Favicon-->
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/infosiFavicon.png')}}" />
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/favicon.ico') }}" />
     <!--! END: Favicon-->
     <!--! BEGIN: Bootstrap-->
     <link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet">

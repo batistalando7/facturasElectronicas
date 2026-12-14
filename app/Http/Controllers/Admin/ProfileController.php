@@ -20,7 +20,6 @@ class ProfileController extends Controller
     {
 
         $user = auth()->user();
-        $employee = $user->employee;
 
         $activities = Activity::query()
             ->where(function ($query) use ($user) {
@@ -45,21 +44,19 @@ class ProfileController extends Controller
                 ->get();
         }
 
-        return view('admin.profile.index', compact('user', 'activities', 'notifications', 'employee'));
+        return view('admin.profile.index', compact('user', 'activities', 'notifications'));
     }
 
     public function edit()
     {
         $user = auth()->user();
-        $employee = $user->employee;
 
-        return view('admin.profile.edit.index', compact('user', 'employee'));
+        return view('admin.profile.edit.index', compact('user'));
     }
 
     public function update(Request $request)
     {
         $user = auth()->user();
-        $employee = $user->employee;
 
         $request->validate([
             'name' => 'required|string|max:255',
@@ -72,20 +69,7 @@ class ProfileController extends Controller
             'name' => $request->name,
             'email' => $request->email,
         ]);
-
-        if ($employee) {
-            $employee->update([
-                'name' => $request->name,
-                'email' => $request->email,
-                'phone' => $request->phone,
-                'address' => $request->address,
-            ]);
-
-            $this->logger->log('employee', $employee, 'Actualizou o Perfil do Funcionário', [
-                'campos_alterados' => $this->logger->getChangedProperties($employee),
-            ]);
-        }
-
+        
         $this->logger->log('user', $user, 'Actualizou o Perfil do Utilizador', [
             'campos_alterados' => $this->logger->getChangedProperties($user),
         ]);

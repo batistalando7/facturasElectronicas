@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Login - INFOSI')
+@section('title', 'Login')
 
 @section('content')
     <!-- Container principal -->
@@ -9,11 +9,11 @@
         <div class="brand-section">
             <div class="logo-container">
                 <div class="logo-icon">
-                    <img src="{{ asset('auth/img/infosi0.png') }}" alt="INFOSI Logo"
+                    <img src="{{ asset('auth/img/logo-31.png') }}" alt="INFOSI Logo"
                         style="width: 80px; height: 80px; object-fit: contain;">
                 </div>
-                <h1 class="brand-title">INFOSI</h1>
-                <p class="brand-subtitle">Instituto Nacional de Fomento da Sociedade da Informação</p>
+                <h1 class="brand-title">Facturas Electrónicas</h1>
+                <p class="brand-subtitle">Sistema de Facturação Electrónica</p>
             </div>
         </div>
 
@@ -21,8 +21,8 @@
         <div class="form-section">
             <div class="form-container">
                 <div class="form-header">
-                    <h2>Acesso ao Sistema</h2>
-                    <p>Sistema de Gestão de Capital Humano do INFOSI</p>
+                    <h2>Entrar</h2>
+                    <p>Sistema de Facturação Electrónica</p>
                 </div>
 
                 <!-- Mensagens de erro/sucesso -->

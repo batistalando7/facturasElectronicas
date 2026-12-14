@@ -4,7 +4,7 @@
             document.addEventListener("DOMContentLoaded", function() {
 
                 // Blade → JS
-                var categoryData = {!! $categoryDataJson !!} || [];
+                var categoryData = {!! $categoryDataJson ?? 0 !!} || [];
 
                 // ---------- APEXCHARTS: UNICO GRÁFICO PARA TODAS AS CATEGORIAS ----------
                 try {
