@@ -28,8 +28,8 @@ class ResetPasswordController extends Controller
      */
     // protected $redirectTo = RouteServiceProvider::HOME;
 
-    public function redirectTo()
+    public function redirectTo(): string
     {
-        return route("admin.dashboard");
+        return route('dashboard');
     }
 }

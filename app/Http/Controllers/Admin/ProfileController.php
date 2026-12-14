@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Class\ActivityLog;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Spatie\Activitylog\Models\Activity;
 
 class ProfileController extends Controller
@@ -19,7 +21,7 @@ class ProfileController extends Controller
     public function index()
     {
 
-        $user = auth()->user();
+        $user = Auth::user();
 
         $activities = Activity::query()
             ->where(function ($query) use ($user) {
@@ -49,23 +51,22 @@ class ProfileController extends Controller
 
     public function edit()
     {
-        $user = auth()->user();
+        $user = Auth::user();
 
         return view('admin.profile.edit.index', compact('user'));
     }
 
     public function update(Request $request)
     {
-        $user = auth()->user();
-
+        $authUser = Auth::user();
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $user->id,
+            'email' => 'required|email|unique:users,email,' . $authUser->id,
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:255',
         ]);
 
-        $user->update([
+        $user = User::find($authUser->id)->update([
             'name' => $request->name,
             'email' => $request->email,
         ]);

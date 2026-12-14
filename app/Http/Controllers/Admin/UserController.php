@@ -35,26 +35,17 @@ class UserController extends Controller
 
     public function create()
     {
-        $response['employees'] = Employee::all();
-        return view('auth.register', $response);
+        return view('auth.register');
     }
 
     public function store(StoreUserRequest $request)
     {
 
-        // Se um funcionário for selecionado, use os dados do funcionário para criar o usuário
-        if ($request->employeeId !== null) {
-
-            $employee = Employee::find($request->employeeId);
-        }
-
         $password = Hash::make($request->password);
         $slug = SlugHelper::generate($request->name, User::class, 'slug');
         $user = User::create($request->validated() + [
-            'name' => $employee->name ?? $request->name,
-            'email' => $employee->email ?? $request->email,
             'password' => $password,
-            'slug' => $employee->slug ?? $slug,
+            'slug' => $slug,
         ]);
 
         $this->logger->log('user', $user, 'Cadastrou novo Utilizador');
@@ -64,71 +55,28 @@ class UserController extends Controller
 
     public function show(User $user)
     {
-        if ($user->employeeId) {
-            $response['employee'] = Employee::find($user->employeeId);
-        } else {
-            $response['employee'] = null;
-        }
         $logs = Activity::with('causer')
             ->where('causer_id', $user->id)
             ->where('causer_type', User::class)
             ->orderBy('created_at', 'desc')
             ->get();
-        $response['logs'] = $logs;
 
-        $response['user'] = $user;
-
-        // inicio Verificando se usuário é diretor para o input de assinatura
-        $response['condition'] = false;
-        if ($user->employee && $user->employee->positionId) {
-            $employeePosition = Position::findOrFail($user->employee->positionId)->name;
-            if (str_contains(strtolower($employeePosition), 'director geral')) {
-                $response['condition'] = true;
-            };
-        };
-        // fim Verificando se usuário é diretor para o input de assinatura
-
-        //preparando a tradução dos nomes
-        $response['role'] = [
-            'admin' => 'Administrador',
-            'departmentHead' => 'Chefe de Departamento',
-            'employee' => 'Funcionário'
-        ];
-
-        return view('admin.user.details.index', $response);
+        return view('admin.user.details.index', compact('user', 'logs'));
     }
 
     public function edit(User $user)
     {
-        $response['user'] =  $user;
-
-        if ($user->employeeId) {
-            $response['employee'] = Employee::find($user->employeeId);
-        } else {
-
-            $response['employees'] = Employee::all();
-        }
-        return view('admin.user.edit.index', $response);
+        return view('admin.user.edit.index', compact('user'));
     }
 
     public function update(UpdateUserRequest $request, User $user)
     {
 
-        if ($request->employeeId !== null) {
-            $employee = Employee::find($request->employeeId);
-        }
-        $user->update($request->validated() + [
-            'name' => $employee->name ?? $request->name,
-            'email' => $employee->email ?? $request->email,
-        ]);
+        $user->update($request->validated());
 
         $this->logger->log('user', $user, 'Actualizou o Utilizador', [
             'campos_alterados' => $this->logger->getChangedProperties($user),
         ]);
-
-        // Se um funcionário for selecionado, atualize o campo employeeId do usuário
-        $employee->userId = $user->id;
-        $employee->save();
 
         return redirect()->route('admin.user.index')->with('success', 'actualizado com sucesso!.');
     }
