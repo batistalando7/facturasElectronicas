@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Employee;
 use App\Models\User;
 use App\Notifications\VancationsRequest;
 use Illuminate\Http\Request;
@@ -15,7 +14,7 @@ class NotificationController extends Controller
 
     public function readAll()
     {
-        auth()->user()->unreadNotifications->markAsRead();
+        Auth::user()->unreadNotifications->markAsRead();
 
         return back(); // volta à página
     }

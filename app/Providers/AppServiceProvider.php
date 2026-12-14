@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
         Carbon::setLocale('pt_BR');
         view::composer('layouts._includes.admin.navbar', function ($view) {
             /* notifications */
-            $authUser = auth()->user();
+            $authUser = Auth::user();
             $notifications = collect();
 
             if ($authUser) {
