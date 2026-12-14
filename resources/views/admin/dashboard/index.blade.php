@@ -35,18 +35,18 @@
             <!-- Total de Funcionários -->
             <div class="col-xxl-3 col-md-6">
                 <div class="card stretch stretch-full hover-card">
-                    <div class="card-body" onclick="window.location='{{ route('admin.employees.index') }}'">
+                    <div class="card-body" onclick="window.location='/'">
                         <div class="d-flex align-items-start justify-content-between mb-4">
                             <div class="d-flex gap-4 align-items-center">
                                 <div class="avatar-text avatar-lg bg-gray-200">
                                     <i class="fas fa-users text-primary"></i>
                                 </div>
                                 <div>
-                                    <div class="fs-4 fw-bold text-dark">{{ $totalEmployees }}</div>
+                                    <div class="fs-4 fw-bold text-dark">{{ $totalEmployees ?? '' }}</div>
                                     <h3 class="fs-13 fw-semibold ">Total de Funcionários</h3>
                                 </div>
                             </div>
-                            <a href="{{ route('admin.employees.index') }}" class="">
+                            <a href="/" class="">
                                 <i data-feather="more-vertical"></i>
                             </a>
                         </div>
@@ -56,7 +56,7 @@
                                 {{-- <a href="{{ route('admin.employees.index') }}"
                                     class="fs-12 fw-medium text-muted text-truncate-1-line">Ver Lista</a> --}}
                                 <div class="w-100 text-end">
-                                    <span class="fs-12 text-dark">{{ $totalEmployees }}</span>
+                                    <span class="fs-12 text-dark">{{ $totalEmployees ?? '' }}</span>
                                     <span class="fs-11 text-muted">(100%)</span>
                                 </div>
                             </div>
@@ -72,7 +72,7 @@
             <div class="col-xxl-3 col-md-6">
                 <div class="card stretch stretch-full hover-card">
                     <div class="card-body"
-                        onclick="window.location='{{ route('admin.employees.index', ['status' => 1]) }}'">
+                        onclick="window.location='/'">
                         <div class="d-flex align-items-start justify-content-between mb-4">
                             <div class="d-flex gap-4 align-items-center">
                                 <div class="avatar-text avatar-lg bg-gray-200">
@@ -80,11 +80,11 @@
                                     <i class="fas fa-check text-success small-icon"></i>
                                 </div>
                                 <div>
-                                    <div class="fs-4 fw-bold text-dark">{{ $activeEmployees }}</div>
+                                    <div class="fs-4 fw-bold text-dark">{{ $activeEmployees ?? '' }}</div>
                                     <h3 class="fs-13 fw-semibold "> Funcionários Activos</h3>
                                 </div>
                             </div>
-                            <a href="{{ route('admin.employees.index', ['status' => 1]) }}" class="">
+                            <a href="/" class="">
                                 <i data-feather="more-vertical"></i>
                             </a>
                         </div>
@@ -93,14 +93,14 @@
                                 {{-- <a href="{{ route('admin.employees.filterByStatus', ['status' => 'active']) }}"
                                     class="fs-12 fw-medium text-muted text-truncate-1-line">Ver Lista</a> --}}
                                 <div class="w-100 text-end">
-                                    <span class="fs-12 text-dark">{{ $activeEmployees }}</span>
+                                    <span class="fs-12 text-dark">{{ $activeEmployees ?? '' }}</span>
                                     <span
-                                        class="fs-11 text-muted">({{ $totalEmployees > 0 ? round(($activeEmployees / $totalEmployees) * 100) : 0 }}%)</span>
+                                        class="fs-11 text-muted">({{ ($totalEmployees ?? 0) > 0 ? round(($activeEmployees / ($totalEmployees ?? 0)) * 100) : 0 }}%)</span>
                                 </div>
                             </div>
                             <div class="progress mt-2 ht-3">
                                 <div class="progress-bar bg-success" role="progressbar"
-                                    style="width: {{ $totalEmployees > 0 ? round(($activeEmployees / $totalEmployees) * 100) : 0 }}%">
+                                    style="width: {{ ($totalEmployees ?? 0) > 0 ? round(($activeEmployees / ($totalEmployees ?? 0)) * 100) : 0 }}%">
                                 </div>
                             </div>
                         </div>
@@ -111,7 +111,7 @@
             <!-- Funcionários Destacados -->
             <div class="col-xxl-3 col-md-6">
                 <div class="card stretch stretch-full hover-card">
-                    <div class="card-body" onclick="window.location='{{ route('admin.secondments.index') }}'">
+                    <div class="card-body" onclick="window.location='/'">
                         <div class="d-flex align-items-start justify-content-between mb-4">
                             <div class="d-flex gap-4 align-items-center">
                                 <div class="avatar-text avatar-lg bg-gray-200">
@@ -119,27 +119,27 @@
                                     <i class="fas fa-paper-plane small-icon text-warning"></i>
                                 </div>
                                 <div>
-                                    <div class="fs-4 fw-bold text-dark">{{ $highlightedEmployees }}</div>
+                                    <div class="fs-4 fw-bold text-dark">{{ $highlightedEmployees ?? '' }}</div>
                                     <h3 class="fs-13 fw-semibold ">Funcionários Destacados</h3>
                                 </div>
                             </div>
-                            <a href="{{ route('admin.secondments.index') }}" class="">
+                            <a href="/" class="">
                                 <i data-feather="more-vertical"></i>
                             </a>
                         </div>
                         <div class="pt-4">
                             <div class="d-flex align-items-center justify-content-between">
-                                <a href="{{ route('admin.secondments.index') }}"
+                                <a href="/"
                                     class="fs-12 fw-medium text-muted text-truncate-1-line">Ver Lista</a>
                                 <div class="w-100 text-end">
-                                    <span class="fs-12 text-dark">{{ $highlightedEmployees }}</span>
+                                    <span class="fs-12 text-dark">{{ $highlightedEmployees ?? '' }}</span>
                                     <span
-                                        class="fs-11 text-muted">({{ $totalEmployees > 0 ? round(($highlightedEmployees / $totalEmployees) * 100) : 0 }}%)</span>
+                                        class="fs-11 text-muted">({{ ($totalEmployees ?? 0) > 0 ? round(($highlightedEmployees / ($totalEmployees ?? 0)) * 100) : 0 }}%)</span>
                                 </div>
                             </div>
                             <div class="progress mt-2 ht-3">
                                 <div class="progress-bar bg-warning" role="progressbar"
-                                    style="width: {{ $totalEmployees > 0 ? round(($highlightedEmployees / $totalEmployees) * 100) : 0 }}%">
+                                    style="width: {{ ($totalEmployees ?? 0) > 0 ? round(($highlightedEmployees / ($totalEmployees ?? 0)) * 100) : 0 }}%">
                                 </div>
                             </div>
                         </div>
@@ -150,34 +150,34 @@
             <!-- Funcionários Reformados -->
             <div class="col-xxl-3 col-md-6">
                 <div class="card stretch stretch-full hover-card">
-                    <div class="card-body" onclick="window.location='{{ route('admin.retirements.index') }}'">
+                    <div class="card-body" onclick="window.location='/'">
                         <div class="d-flex align-items-start justify-content-between mb-4">
                             <div class="d-flex gap-4 align-items-center">
                                 <div class="avatar-text avatar-lg bg-gray-200">
                                     <i class="fas fa-user-times text-danger"></i>
                                 </div>
                                 <div>
-                                    <div class="fs-4 fw-bold text-dark">{{ $retiredEmployees }}</div>
+                                    <div class="fs-4 fw-bold text-dark">{{ $retiredEmployees ?? '' }}</div>
                                     <h3 class="fs-13 fw-semibold ">Funcionários Reformados</h3>
                                 </div>
                             </div>
-                            <a href="{{ route('admin.retirements.index') }}" class="">
+                            <a href="/" class="">
                                 <i data-feather="more-vertical"></i>
                             </a>
                         </div>
                         <div class="pt-4">
                             <div class="d-flex align-items-center justify-content-between">
-                                <a href="{{ route('admin.retirements.index') }}"
+                                <a href="/"
                                     class="fs-12 fw-medium text-muted text-truncate-1-line">Ver Lista</a>
                                 <div class="w-100 text-end">
-                                    <span class="fs-12 text-dark">{{ $retiredEmployees }}</span>
+                                    <span class="fs-12 text-dark">{{ $retiredEmployees ?? '' }}</span>
                                     <span
-                                        class="fs-11 text-muted">({{ $totalEmployees > 0 ? round(($retiredEmployees / $totalEmployees) * 100) : 0 }}%)</span>
+                                        class="fs-11 text-muted">({{ ($totalEmployees ?? 0) > 0 ? round(($retiredEmployees / ($totalEmployees ?? 0)) * 100) : 0 }}%)</span>
                                 </div>
                             </div>
                             <div class="progress mt-2 ht-3">
                                 <div class="progress-bar bg-danger" role="progressbar"
-                                    style="width: {{ $totalEmployees > 0 ? round(($retiredEmployees / $totalEmployees) * 100) : 0 }}%">
+                                    style="width: {{ ($totalEmployees ?? 0) > 0 ? round(($retiredEmployees / ($totalEmployees ?? 0)) * 100) : 0 }}%">
                                 </div>
                             </div>
                         </div>
@@ -188,7 +188,7 @@
             <!-- Total de Mobilidades -->
             <div class="col-xxl-3 col-md-6">
                 <div class="card stretch stretch-full hover-card">
-                    <div class="card-body" onclick="window.location='{{ route('admin.mobilities.index') }}'">
+                    <div class="card-body" onclick="window.location='/'">
                         <div class="d-flex align-items-start justify-content-between mb-4">
                             <div class="d-flex gap-4 align-items-center">
                                 <div class="avatar-text avatar-lg bg-gray-200">
@@ -196,28 +196,28 @@
                                     <i class="fas fa-exchange-alt small-icon text-primary"></i>
                                 </div>
                                 <div>
-                                    <div class="fs-4 fw-bold text-dark">{{ $transferedEmployees }}</div>
+                                    <div class="fs-4 fw-bold text-dark">{{ $transferedEmployees ?? '' }}</div>
                                     <h3 class="fs-13 fw-semibold ">Funcionários Movidos</h3>
                                 </div>
                             </div>
-                            <a href="{{ route('admin.mobilities.index') }}" class="">
+                            <a href="/" class="">
                                 <i data-feather="more-vertical"></i>
                             </a>
                         </div>
                         <div class="pt-4">
                             <div class="d-flex align-items-center justify-content-between">
-                                <a href="{{ route('admin.mobilities.index') }}"
+                                <a href="/"
                                     class="fs-12 fw-medium text-muted text-truncate-1-line">Ver Lista</a>
                                 <div class="w-100 text-end">
-                                    <span class="fs-12 text-dark">{{ $transferedEmployees }}</span>
+                                    <span class="fs-12 text-dark">{{ $transferedEmployees ?? '' }}</span>
                                     <span
-                                        class="fs-11 text-muted">({{ $totalEmployees > 0 ? round(($transferedEmployees / $totalEmployees) * 100) : 0 }}
+                                        class="fs-11 text-muted">({{ ($totalEmployees ?? 0) > 0 ? round(($transferedEmployees / ($totalEmployees ?? 0)) * 100) : 0 }}
                                         %)</span>
                                 </div>
                             </div>
                             <div class="progress mt-2 ht-3">
                                 <div class="progress-bar bg-primary" role="progressbar"
-                                    style="width: {{ $totalEmployees > 0 ? round(($transferedEmployees / $totalEmployees) * 100) : 0 }} %">
+                                    style="width: {{ ($totalEmployees ?? 0) > 0 ? round(($transferedEmployees / ($totalEmployees ?? 0)) * 100) : 0 }} %">
                                 </div>
                             </div>
                         </div>
@@ -228,7 +228,7 @@
             <!-- Funcionários Em Férias -->
             <div class="col-xxl-3 col-md-6">
                 <div class="card stretch stretch-full hover-card">
-                    <div class="card-body" onclick="window.location='{{ route('admin.vacationRequests.index') }}'">
+                    <div class="card-body" onclick="window.location='/'">
                         <div class="d-flex align-items-start justify-content-between mb-4">
                             <div class="d-flex gap-4 align-items-center">
                                 <div class="avatar-text avatar-lg bg-gray-200">
@@ -236,28 +236,28 @@
                                     <i class="fas fa-umbrella-beach small-icon text-muted"></i>
                                 </div>
                                 <div>
-                                    <div class="fs-4 fw-bold text-dark">{{ $vacationRequests }}</div>
+                                    <div class="fs-4 fw-bold text-dark">{{ $vacationRequests ?? '' }}</div>
                                     <h3 class="fs-13 fw-semibold "> Funcionários Em Férias</h3>
                                 </div>
                             </div>
-                            <a href="{{ route('admin.employees.filterByStatus', ['status' => 'active']) }}"
+                            <a href="/"
                                 class="">
                                 <i data-feather="more-vertical"></i>
                             </a>
                         </div>
                         <div class="pt-4">
                             <div class="d-flex align-items-center justify-content-between">
-                                <a href="{{ route('admin.vacationRequests.index', ['approvalStatus' => 'Validado']) }}"
+                                <a href="/"
                                     class="fs-12 fw-medium text-muted text-truncate-1-line">Ver Lista</a>
                                 <div class="w-100 text-end">
-                                    <span class="fs-12 text-dark">{{ $vacationRequests }}</span>
+                                    <span class="fs-12 text-dark">{{ $vacationRequests ?? '' }}</span>
                                     <span
-                                        class="fs-11 text-muted">({{ $totalEmployees > 0 ? round(($vacationRequests / $totalEmployees) * 100) : 0 }}%)</span>
+                                        class="fs-11 text-muted">({{ ($totalEmployees ?? 0) > 0 ? round(($vacationRequests / ($totalEmployees ?? 0)) * 100) : 0 }}%)</span>
                                 </div>
                             </div>
                             <div class="progress mt-2 ht-3">
                                 <div class="progress-bar bg-muted" role="progressbar"
-                                    style="width: {{ $totalEmployees > 0 ? round(($vacationRequests / $totalEmployees) * 100) : 0 }}%">
+                                    style="width: {{ ($totalEmployees ?? 0) > 0 ? round(($vacationRequests / ($totalEmployees ?? 0)) * 100) : 0 }}%">
                                 </div>
                             </div>
                         </div>
@@ -269,7 +269,7 @@
             <div class="col-xxl-3 col-md-6">
                 <div class="card stretch stretch-full hover-card">
                     <div class="card-body"
-                        onclick="window.location='{{ route('admin.leaveRequests.index', ['approvalStatus' => 'Validado']) }}'">
+                        onclick="window.location='/'">
                         <div class="d-flex align-items-start justify-content-between mb-4">
                             <div class="d-flex gap-4 align-items-center">
                                 <div class="avatar-text avatar-lg bg-gray-200">
@@ -277,27 +277,27 @@
                                     <i class="fas fa-calendar-check small-icon text-muted"></i>
                                 </div>
                                 <div>
-                                    <div class="fs-4 fw-bold text-dark">{{ $leavedEmployees }}</div>
+                                    <div class="fs-4 fw-bold text-dark">{{ $leavedEmployees ?? '' }}</div>
                                     <h3 class="fs-13 fw-semibold ">Funcionários Em Licença</h3>
                                 </div>
                             </div>
-                            <a href="{{ route('admin.leaveRequests.index') }}" class="">
+                            <a href="/" class="">
                                 <i data-feather="more-vertical"></i>
                             </a>
                         </div>
                         <div class="pt-4">
                             <div class="d-flex align-items-center justify-content-between">
-                                <a href="{{ route('admin.leaveRequests.index', ['approvalStatus' => 'Validado']) }}"
+                                <a href="/"
                                     class="fs-12 fw-medium text-muted text-truncate-1-line">Ver Lista</a>
                                 <div class="w-100 text-end">
-                                    <span class="fs-12 text-dark">{{ $leavedEmployees }}</span>
+                                    <span class="fs-12 text-dark">{{ $leavedEmployees ?? '' }}</span>
                                     <span
-                                        class="fs-11 text-muted">({{ $totalEmployees > 0 ? round(($leavedEmployees / $totalEmployees) * 100) : 0 }}%)</span>
+                                        class="fs-11 text-muted">({{ ($totalEmployees ?? 0) > 0 ? round(($leavedEmployees / ($totalEmployees ?? 0)) * 100) : 0 }}%)</span>
                                 </div>
                             </div>
                             <div class="progress mt-2 ht-3">
                                 <div class="progress-bar bg-muted" role="progressbar"
-                                    style="width: {{ $totalEmployees > 0 ? round(($leavedEmployees / $totalEmployees) * 100) : 0 }}%">
+                                    style="width: {{ ($totalEmployees ?? 0) > 0 ? round(($leavedEmployees / ($totalEmployees ?? 0)) * 100) : 0 }}%">
                                 </div>
                             </div>
                         </div>
@@ -308,33 +308,33 @@
             <!-- Estagiários -->
             <div class="col-xxl-3 col-md-6">
                 <div class="card stretch stretch-full hover-card">
-                    <div class="card-body" onclick="window.location='{{ route('admin.interns.index') }}'">
+                    <div class="card-body" onclick="window.location='/'">
                         <div class="d-flex align-items-start justify-content-between mb-4">
                             <div class="d-flex gap-4 align-items-center">
                                 <div class="avatar-text avatar-lg bg-gray-200">
                                     <i class="fas fa-user-graduate text-info"></i>
                                 </div>
                                 <div>
-                                    <div class="fs-4 fw-bold text-dark">{{ $totalInterns }}</div>
+                                    <div class="fs-4 fw-bold text-dark">{{ $totalInterns ?? '' }}</div>
                                     <h3 class="fs-13 fw-semibold text-truncate-1-line">Estagiários</h3>
                                 </div>
                             </div>
-                            <a href="{{ route('admin.interns.index') }}" class="">
+                            <a href="/" class="">
                                 <i data-feather="more-vertical"></i>
                             </a>
                         </div>
                         <div class="pt-4">
                             <div class="d-flex align-items-center justify-content-between">
-                                <a href="{{ route('admin.interns.index') }}"
+                                <a href="/"
                                     class="fs-12 fw-medium text-muted text-truncate-1-line">Ver Lista</a>
                                 <div class="w-100 text-end">
-                                    <span class="fs-12 text-dark">{{ $totalInterns }}</span>
-                                    <span class="fs-11 text-muted">({{ $totalInterns > 0 ? 100 : 0 }}%)</span>
+                                    <span class="fs-12 text-dark">{{ $totalInterns ?? '' }}</span>
+                                    <span class="fs-11 text-muted">({{ ($totalInterns ?? 0) > 0 ? 100 : 0 }}%)</span>
                                 </div>
                             </div>
                             <div class="progress mt-2 ht-3">
                                 <div class="progress-bar bg-info" role="progressbar"
-                                    style="width: {{ $totalInterns > 0 ? 100 : 0 }}%"></div>
+                                    style="width: {{ ($totalInterns ?? 0) > 0 ? 100 : 0 }}%"></div>
                             </div>
                         </div>
                     </div>
@@ -374,7 +374,7 @@
                                         <i class="fas fa-building"></i>
                                     </div>
                                     <div class="fs-12 fw-medium text-muted pt-2 pb-1">Efectivos</div>
-                                    <div class="fs-18 fw-bolder text-dark">{{ $permanentEmployees }}</div>
+                                    <div class="fs-18 fw-bolder text-dark">{{ $permanentEmployees ?? '' }}</div>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -383,7 +383,7 @@
                                         <i class="fas fa-business-time"></i>
                                     </div>
                                     <div class="fs-12 fw-medium text-muted pt-2 pb-1">Contratados</div>
-                                    <div class="fs-18 fw-bolder text-dark">{{ $contractEmployees }}</div>
+                                    <div class="fs-18 fw-bolder text-dark">{{ $contractEmployees ?? '' }}</div>
                                 </div>
                             </div>
                             {{-- <div class="col-md-6">
@@ -490,7 +490,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @forelse($departmentHeads as $item)
+                                    @forelse(($departmentHeads ?? []) as $item)
                                         <tr>
                                             <td>
                                                 <a
@@ -549,8 +549,8 @@
         </div>
     </div>
     <script>
-        var effectivePercentage = {{ $effectivePercentage }};
-        var contractPercentage = {{ $contractPercentage }};
+        var effectivePercentage = {{ $effectivePercentage ?? '' }};
+        var contractPercentage = {{ $contractPercentage ?? '' }};
         console.log("Percentagem de Efectivos:", effectivePercentage);
         console.log("Percentagem de Contratados:", contractPercentage);
     </script>

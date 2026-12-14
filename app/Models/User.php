@@ -59,12 +59,5 @@ class User extends Authenticatable
      * Nome do log.
      */
     protected static $logName = 'user';
-
-    public function employee()
-    {
-        return $this->hasOne(Employee::class, "userId");
-    }
-    
-
  
 }

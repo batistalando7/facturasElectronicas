@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>@yield("title" )</title>
 
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/infosiFavicon.png') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/favicon.ico') }}">
     
     <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
