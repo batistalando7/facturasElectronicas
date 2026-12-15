@@ -11,13 +11,17 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Notifications\DatabaseNotification;
+use App\Context\TenantContext;
 
 class AppServiceProvider extends ServiceProvider
 {
 
     public function register()
     {
-        //
+        $this->app->scoped(
+            TenantContext::class,
+            fn($app) => new TenantContext()
+        );
     }
 
     public function boot()

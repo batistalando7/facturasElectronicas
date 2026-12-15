@@ -4,6 +4,7 @@ namespace App\Http;
 
 use App\Http\Middleware\CheckRole;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
+use App\Http\Middleware\ResolveTenant;
 
 class Kernel extends HttpKernel
 {
@@ -35,6 +36,7 @@ class Kernel extends HttpKernel
     ];
 
     protected $routeMiddleware = [
+        'tenant' => ResolveTenant::class,
         'admin' => \App\Http\Middleware\Admin::class,
         'departmentHead' => \App\Http\Middleware\DepartmentHead::class,
         'employee' => \App\Http\Middleware\Employee::class,
