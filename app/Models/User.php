@@ -4,11 +4,13 @@ namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
+use App\Models\Tenant;
 
 class User extends Authenticatable
 {
@@ -18,7 +20,6 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
-        'role',
         'signature',
         'password',
         'employeeId',
@@ -59,5 +60,18 @@ class User extends Authenticatable
      * Nome do log.
      */
     protected static $logName = 'user';
- 
+
+    public function tenants(): BelongsToMany
+    {
+        return $this->belongsToMany(Tenant::class)
+            ->using(TenantUser::class)
+            ->withPivot([
+                'id',
+                'role_id',
+                'status',
+                'invited_by',
+                'joined_at',
+            ])
+            ->withTimestamps();
+    }
 }
