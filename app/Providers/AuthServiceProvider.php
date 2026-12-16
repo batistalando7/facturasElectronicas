@@ -17,7 +17,7 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        // Gate para admins
+       /*  // Gate para admins
         Gate::define('isAdmin', function (User $user) {
             return $user->role === 'admin';
         });
@@ -30,6 +30,6 @@ class AuthServiceProvider extends ServiceProvider
         // Gate para funcionários comuns
         Gate::define('isEmployee', function (User $user) {
             return $user->role === 'employee';
-        });
+        }); */
     }
 }

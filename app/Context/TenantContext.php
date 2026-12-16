@@ -1,6 +1,4 @@
-
 <?php
-
 namespace App\Context;
 
 use App\Models\Tenant;
