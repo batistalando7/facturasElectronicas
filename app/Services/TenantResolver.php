@@ -10,7 +10,7 @@ class TenantResolver
     public function resolve(User $user, int $tenantId): TenantUser
     {
         $membership = TenantUser::query()
-            ->with(['tenant', 'role'])
+            ->with(['tenant', 'role.permissions'])
             ->where('user_id', $user->id)
             ->where('tenant_id', $tenantId)
             ->where('status', 'active')
