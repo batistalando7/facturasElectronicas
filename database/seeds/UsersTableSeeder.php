@@ -20,7 +20,6 @@ class UsersTableSeeder extends Seeder
                 'id' => 1,
                 'name' => 'Admin',
                 'email' => 'admin@admin.com',
-                'role' => 'admin',
                 'signature' => NULL,
                 'slug' => 'admin',
                 'email_verified_at' => NULL,
