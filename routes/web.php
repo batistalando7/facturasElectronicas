@@ -1,5 +1,4 @@
 <?php
 
-use App\Http\Controllers\Site\HomeController;
 use Illuminate\Support\Facades\Route;
 

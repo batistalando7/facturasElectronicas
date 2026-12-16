@@ -38,12 +38,12 @@ class LoginController extends Controller
     protected function authenticated(Request $request, $user)
     {
 
-        $role = Auth::user()->role;
-        $slug = Auth::user()->slug;
+        /* $role = Auth::user()->role;
+        $slug = Auth::user()->slug; */
 
         $this->logger->log('authentication',null, 'Logado com sucesso');
 
-        switch ($role) {
+        /* switch ($role) {
             case 'admin':
                 return redirect()->intended('/')->with('success', 'Login feito com sucesso. Bem-vindo, ' . $user->name . '!');
                 break;
@@ -55,7 +55,7 @@ class LoginController extends Controller
                 break;
             default:
                 return 403; // fallback se algo estiver errado
-        }
-        /*  return redirect()->intended('/admin/dashboard')->with('success', 'Login feito com sucesso. Bem-vindo, ' . $user->name . '!'); */
+        } */
+         return redirect()->route('profile.index')->with('success', 'Login feito com sucesso. Bem-vindo, ' . $user->name . '!');
     }
 }

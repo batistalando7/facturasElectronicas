@@ -2,7 +2,7 @@
 
 namespace App\Http;
 
-use App\Http\Middleware\CheckRole;
+use App\Http\Middleware\RequirePermission;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 use App\Http\Middleware\ResolveTenant;
 
@@ -37,9 +37,7 @@ class Kernel extends HttpKernel
 
     protected $routeMiddleware = [
         'tenant' => ResolveTenant::class,
-        'admin' => \App\Http\Middleware\Admin::class,
-        'departmentHead' => \App\Http\Middleware\DepartmentHead::class,
-        'employee' => \App\Http\Middleware\Employee::class,
+        'permission' => RequirePermission::class,
         'auth' => \App\Http\Middleware\Authenticate::class,
         'auth.basic' => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
         'bindings' => \Illuminate\Routing\Middleware\SubstituteBindings::class,

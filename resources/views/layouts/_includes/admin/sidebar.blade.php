@@ -10,9 +10,6 @@
         </div>
         <div class="navbar-content">
             <ul class="nxl-navbar">
-                <li class="nxl-item nxl-caption">
-                    <label>Gestão de Pessoas</label>
-                </li>
                 <!-- Painel -->
                 <li class="nxl-item nxl-caption">
                     <label>Painel de Indicadores</label>
@@ -22,14 +19,9 @@
                         Painel de Controle</a>
                 </li>
 
-                {{-- <li class="nxl-item nxl-hasmenu">
-                    <a class="nxl-link" href="{{ route('admin.reports.index') }}"><i
+                <li class="nxl-item nxl-hasmenu">
+                    <a class="nxl-link" href="javascript:void(0);"><i
                             class="fas fa-globe me-2"></i> Relatórios</a>
-                </li> --}}
-
-                <!-- Gestão de Pessoal -->
-                <li class="nxl-item nxl-caption">
-                    <label>Gestão de Pessoal</label>
                 </li>
 
 
