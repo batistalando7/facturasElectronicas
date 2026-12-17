@@ -30,6 +30,12 @@
                     <label>Geral</label>
                 </li>
                 <li class="nav-item nxl-item">
+                    <a class="nxl-link" href="{{ route('admin.tenants.list') }}">
+                        <span class="nxl-micon"><i class="fas fa-briefcase me-2"></i></span>
+                        <span class="nxl-mtext">Empresas</span>
+                    </a>
+                </li>
+                <li class="nav-item nxl-item">
                     <a class="nxl-link" href="{{ route('admin.user.index') }}">
                         <span class="nxl-micon"><i class="fas fa-users-cog me-2"></i></span>
                         <span class="nxl-mtext">Usuários</span>

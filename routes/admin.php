@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\TenantController;
 use App\Http\Controllers\CountryController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -53,6 +54,18 @@ Route::middleware(['auth'])->group(function () {
 
     /* Inicio de Rotas para admin */
     Route::name('admin.')->group(function () {
+
+        /* inicio tenant routes */
+        Route::prefix('empresas')->name('tenants.')->group(function () {
+
+            Route::get('/', [TenantController::class, 'index'])->name('list');
+            Route::get('/criar', [TenantController::class, 'create'])->name('create');
+            Route::post('/salvar', [TenantController::class, 'store'])->name('store');
+            Route::get('/{tenant}/editar', [TenantController::class, 'edit'])->name('edit');
+            Route::put('/{tenant}/actualizar', [TenantController::class, 'update'])->name('update');
+            Route::delete('/{tenant}/apagar', [TenantController::class, 'destroy'])->name('destroy');
+        });
+        /* fim tenant routes */
 
         /* inicio setting routes */
         Route::prefix('configuracoes')->group(function () {
